@@ -30,8 +30,8 @@ module.exports = {
       keyframes: {
         breath: {
           '0%, 100%': { transform: 'scale(1)', opacity: '0.4' },
-          '33%': { transform: 'scale(1.6)', opacity: '0.9' }, # Inhale (4s)
-          '66%': { transform: 'scale(1.6)', opacity: '0.9' }, # Hold (4s)
+          '33%': { transform: 'scale(1.6)', opacity: '0.9' }, // Inhale (4s)
+          '66%': { transform: 'scale(1.6)', opacity: '0.9' }, // Hold (4s)
         },
         wave: {
           '0%': { transform: 'translateX(0)' },
