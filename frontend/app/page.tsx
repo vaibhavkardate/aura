@@ -7,6 +7,7 @@ import {
   MessageSquare, BarChart3, Clock, CheckCircle2, RefreshCw 
 } from 'lucide-react';
 import HabitCard from '../components/HabitCard';
+import { apiConfig } from '../lib/apiConfig';
 
 // Initial mocks for standalone demo (graceful fallback)
 const INITIAL_HABITS = [
@@ -57,16 +58,16 @@ export default function Dashboard() {
   const fetchData = async () => {
     try {
       // Setup demo auth on start
-      const authRes = await fetch('/api/auth', {
+      const authRes = await fetch(apiConfig.endpoints.auth, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
       });
       if (!authRes.ok) return;
 
-      const habitsRes = await fetch(`/api/habits?email=${email}`);
-      const logsRes = await fetch(`/api/logs?email=${email}`);
-      const statsRes = await fetch(`/api/stats?email=${email}`);
+      const habitsRes = await fetch(`${apiConfig.endpoints.habits}?email=${email}`);
+      const logsRes = await fetch(`${apiConfig.endpoints.logs}?email=${email}`);
+      const statsRes = await fetch(`${apiConfig.endpoints.stats}?email=${email}`);
 
       if (habitsRes.ok && logsRes.ok && statsRes.ok) {
         const habitsData = await habitsRes.json();
@@ -103,7 +104,7 @@ export default function Dashboard() {
 
     if (apiConnected) {
       try {
-        const res = await fetch(`/api/habits?email=${email}`, {
+        const res = await fetch(`${apiConfig.endpoints.habits}?email=${email}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
@@ -141,7 +142,7 @@ export default function Dashboard() {
 
     if (apiConnected) {
       try {
-        const res = await fetch(`/api/logs?email=${email}`, {
+        const res = await fetch(`${apiConfig.endpoints.logs}?email=${email}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)

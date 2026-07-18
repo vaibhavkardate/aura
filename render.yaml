@@ -1,0 +1,22 @@
+# Render Blueprint for FastAPI Backend
+services:
+  - type: web
+    name: aura-backend
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        sync: false  # Set this in Render dashboard with Neon connection string
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_BASE_URL
+        value: https://openrouter.ai/api/v1
+      - key: OPENROUTER_MODEL
+        value: openai/gpt-4o
+      - key: APP_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false  # Add your Vercel frontend URL here

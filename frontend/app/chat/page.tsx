@@ -6,6 +6,7 @@ import {
   ArrowLeft, Send, Sparkles, AlertCircle, Heart,
   Activity, ShieldAlert, BookOpen, Brain, RefreshCw 
 } from 'lucide-react';
+import { apiConfig } from '../../lib/apiConfig';
 
 interface Message {
   sender: 'user' | 'ai';
@@ -52,7 +53,7 @@ export default function ChatCoach() {
   // Connect / Fetch session on startup
   const initChat = async () => {
     try {
-      const authRes = await fetch('/api/auth', {
+      const authRes = await fetch(apiConfig.endpoints.auth, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
@@ -62,7 +63,7 @@ export default function ChatCoach() {
       const token = `sess_${email.split('@')[0]}`;
       setSessionToken(token);
 
-      const res = await fetch('/api/chat/session', {
+      const res = await fetch(apiConfig.endpoints.chat, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email })
@@ -118,7 +119,7 @@ export default function ChatCoach() {
 
     if (apiConnected) {
       try {
-        const res = await fetch(`/api/chat/message?session_token=${sessionToken}`, {
+        const res = await fetch(`${apiConfig.endpoints.chatMessage}?session_token=${sessionToken}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message_text: textToSend })
