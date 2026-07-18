@@ -55,7 +55,7 @@ export default function HabitCard({ habit }: HabitProps) {
         <div className="w-full bg-white/5 h-1.5 rounded-full overflow-hidden">
           <div
             className="bg-gradient-to-r from-purple-500 to-teal-500 h-full rounded-full transition-all duration-500"
-            style={{ width: '65%' }} # Visual progress representation
+            style={{ width: '65%' }}
           />
         </div>
       </div>
